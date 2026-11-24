@@ -1,0 +1,729 @@
+<!doctype html>
+<!-- you opened view-source. you are my kind of person. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateo Pérez Guzmán · mateo.exe</title>
+<meta name="description" content="Mateo Pérez Guzmán: cofounder of FixedGap, engineering intern at MITO AI, CS + Business student at Complutense, Madrid. A Windows 98 desktop you can click around.">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #008080;
+    font: 13px/1.45 Verdana, Geneva, sans-serif;
+  }
+  a { color: #0000ee; }
+  a:visited { color: #551a8b; }
+
+  .window {
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    box-shadow: 1px 1px 0 #000;
+  }
+  .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    font-weight: bold;
+    padding: 3px 4px 3px 6px;
+  }
+  .x {
+    width: 18px; height: 16px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    color: #000;
+    font: bold 12px/12px Verdana, sans-serif;
+    text-align: center;
+    text-decoration: none;
+  }
+  .x:visited { color: #000; }
+  .inset {
+    background: #fff;
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    margin: 6px;
+  }
+
+  .desk { z-index: 0; position: fixed; inset: 0 0 40px 0; }
+  .shortcut { position: absolute; width: 84px; display: flex; flex-direction: column; align-items: center; padding: 4px 2px; text-decoration: none; }
+  .tile { width: 40px; height: 40px; background: #fff; border: 1px solid #000; display: flex; align-items: center; justify-content: center; }
+  .tile img { max-width: 36px; max-height: 36px; }
+  .shortcut .label { overflow-wrap: anywhere; margin-top: 3px; padding: 0 2px; color: #fff; font-size: 11px; text-align: center; line-height: 1.2; }
+  .shortcut::after {
+    content: attr(data-diz);
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 60;
+    padding: 4px 8px;
+    background: #000;
+    color: #c0c0c0;
+    border: 3px double #c0c0c0;
+    font: 11px/1.35 "Lucida Console", "Courier New", monospace;
+    text-align: left;
+    white-space: pre;
+  }
+  .shortcut.diz-left::after { left: auto; right: 0; }
+  .shortcut:hover::after, .shortcut:focus-visible::after { display: block; }
+  .shortcut:hover, .shortcut:focus-visible { z-index: 50; }
+  .appicon svg { display: block; shape-rendering: crispEdges; }
+  .tile.photo { background: #000; }
+  .tile.photo img { width: 40px; height: 40px; max-width: none; max-height: none; object-fit: cover; }
+  .starthere .label { font-weight: bold; }
+  .badge { position: absolute; top: -6px; left: 58px; background: #cc0000; color: #fff; font: bold 9px Verdana, sans-serif; padding: 1px 3px; white-space: nowrap; border: 1px solid #fff; }
+  .note { position: absolute; width: 230px; padding: 10px 12px; background: #fff68f; border: 1px solid #c9b800; box-shadow: 3px 3px 0 rgba(0,0,0,.35); transform: rotate(-2deg); font: 13px/1.4 "Comic Sans MS", "Chalkboard SE", cursive; cursor: default; user-select: none; }
+  .sel .label { background: #000080; color: #fff; outline: 1px dotted #ff0; }
+  .sel .tile, .sel .appicon { filter: brightness(.6) sepia(1) hue-rotate(190deg) saturate(4); }
+  #lasso { position: fixed; display: none; border: 1px solid #3399ff; background: rgba(51, 153, 255, 0.3); z-index: 9999; pointer-events: none; }
+  .window { z-index: 1; }
+  .title { cursor: default; user-select: none; }
+  .shortcut img { -webkit-user-drag: none; }
+
+  .app { display: none; position: fixed; inset: 24px 16px 44px; max-width: 760px; margin: 0 auto; flex-direction: column; }
+  .app:target { display: flex; }
+  .app .inset { flex: 1; overflow: auto; padding: 14px 16px; }
+
+  .hello { font: bold 64px/1 "Trebuchet MS", Verdana, sans-serif; margin: 0 0 10px; }
+  .me { width: 200px; border: 2px solid #000; display: block; }
+  .facts td { padding: 1px 8px 1px 0; vertical-align: top; font-size: 12px; }
+  .facts td:first-child { white-space: nowrap; }
+  .pic { border: 1px solid #000; display: block; }
+  .taskbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; align-items: center; padding: 3px 4px; background: #c0c0c0; border-top: 2px solid #fff; }
+  .start { padding: 2px 8px; font-weight: bold; color: #000; text-decoration: none; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
+  .start:visited { color: #000; }
+  .clock:visited { color: #000; }
+  .clock { color: #000; text-decoration: none; margin-left: auto; padding: 2px 10px; font-size: 12px; border: 1px solid; border-color: #808080 #fff #fff #808080; }
+
+  .tbtn {
+    display: block;
+    position: relative;
+    height: 34px;
+    margin-bottom: 6px;
+    overflow: hidden;
+    background: #b8c0cc;
+    border: 2px solid #000;
+    text-decoration: none;
+  }
+  .tbtn b { position: absolute; left: 3px; top: -10px; font: 40px "Trebuchet MS", sans-serif; color: #fff; white-space: nowrap; }
+  .tbtn i { position: absolute; right: 5px; bottom: 2px; font: bold 11px "Courier New", monospace; color: #000; font-style: normal; }
+
+  .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+  #defrag { left: auto; right: 16px; top: auto; bottom: 52px; width: 360px; margin: 0; }
+  #defrag .inset { padding: 8px; }
+  #blocks { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+  #blocks span { aspect-ratio: 1; background: #fff; border: 1px solid #c0c0c0; }
+  .k-built { background: #1e5bd8 !important; }
+  .k-founded { background: #d42020 !important; }
+  .k-won { background: #f0c800 !important; }
+  .k-lived { background: #2a9d3a !important; }
+  .k-press { background: #9a9a9a !important; }
+  .k-nearby { background: #8fd3ff !important; }
+  .k-glove { background: #000 !important; color: #f00; font: bold 9px/1 sans-serif; text-align: center; }
+  .legend span { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 8px; border: 1px solid #000; }
+  .progress { height: 12px; margin: 6px 0; border: 2px solid; border-color: #808080 #fff #fff #808080; background: #fff; }
+  .progress div { width: 0; height: 100%; background: #000080; }
+  .desk.defragged .note { display: none; }
+  .defrag-head { position: absolute; top: 4px; padding: 1px 6px; background: rgba(0, 0, 0, .4); color: #fff; font: bold 11px Verdana, sans-serif; }
+
+  .dialog { display: none; position: fixed; left: 50%; top: 30%; width: 320px; max-width: calc(100% - 16px); transform: translateX(-50%); z-index: 9000; }
+  .dialog:target, .dialog.open { display: block; }
+  #props, #msgbox { z-index: 20000; top: 22%; }
+  .title span { display: flex; gap: 3px; }
+  .src-btn { width: auto; padding: 0 3px; font-size: 10px; }
+  .menubar { padding: 4px 6px; font-size: 12px; display: flex; gap: 8px; align-items: center; }
+  .menubar .btn { min-width: 0; padding: 1px 6px; }
+  #source .source-box { padding: 0; margin: 0 6px; }
+  #source-text { margin: 0; padding: 4px 0; font: 12px/1.4 "Lucida Console", "Courier New", monospace; white-space: pre; }
+  #source-text .ln { color: #808080; user-select: none; }
+  #source-text .hl { background: #ffff80; }
+  #facts { margin: 0; padding: 6px 8px; background: #000; color: #c0c0c0; font: 12px/1.4 "Lucida Console", "Courier New", monospace; white-space: pre-wrap; }
+  .facts-label { margin-bottom: 2px; }
+  #source .hex-box { display: none; padding: 6px; margin: 0 6px; }
+  #source.hex-mode .hex-box { display: block; }
+  #source.hex-mode .source-box, #source.hex-mode .src-here, #source.hex-mode .goto { display: none; }
+  .hex-row { display: flex; gap: 12px; font: 12px/1.6 "Lucida Console", "Courier New", monospace; white-space: pre; }
+  .hex-row .off { color: #808080; }
+  .hex-row input { width: 17ch; padding: 0 2px; border: 0; background: #ffffe0; font: inherit; }
+  .hex-row input:focus { outline: 1px dotted #000; background: #fff; }
+  #net-list h3 { margin: 12px 0 4px; font: bold 11px Verdana, sans-serif; color: #000080; }
+  .net-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .net-host { display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: #fff; border: 1px solid #c0c0c0; font: 12px Verdana, sans-serif; cursor: pointer; }
+  .net-host:hover, .net-host:focus { border-color: #000080; background: #e8e8ff; }
+  .net-host img { width: 20px; height: 20px; object-fit: contain; }
+  #net-log { min-height: 6.5em; margin: 14px 0 0; padding: 6px 8px; background: #000; color: #c0c0c0; font: 12px/1.4 "Lucida Console", "Courier New", monospace; white-space: pre-wrap; }
+  .statusbar { padding: 3px 6px; font-size: 11px; border-top: 1px solid #808080; }
+  #glove-crash, #devmgr { width: 420px; top: 12%; }
+  .setup-bar { margin: 0 12px 14px; }
+  .crash-details { padding: 0 12px; }
+  .crash-details summary { display: inline-block; list-style: none; }
+  .crash-details summary::-webkit-details-marker { display: none; }
+  .crash-log { max-height: 34vh; overflow: auto; margin: 8px 0 4px; padding: 6px; background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; font: 11px/1.35 "Lucida Console", "Courier New", monospace; white-space: pre-wrap; }
+  .crash-shot { width: 120px; }
+  .devices { margin: 0; padding: 10px 12px 12px 28px; background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; margin: 8px; font-size: 12px; }
+  .devices ul { padding-left: 18px; margin: 4px 0 10px; }
+  .devices li { margin: 2px 0; }
+  .dev-warn { display: inline-block; width: 14px; height: 14px; background: #f0c800; color: #000; font: bold 11px/14px Verdana, sans-serif; text-align: center; border: 1px solid #000; }
+  .dev-ok { color: #080; font-weight: bold; }
+  .dev-error { color: #c00; }
+
+  .tabs { padding: 8px 6px 4px; }
+  .tabs > input { position: absolute; opacity: 0; }
+  .tabs > label { display: inline-block; position: relative; top: 2px; padding: 2px 10px; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 transparent #fff; cursor: default; }
+  .tabs > input:checked + label { top: 0; padding-bottom: 4px; z-index: 1; font-weight: bold; }
+  .tabs > input:focus-visible + label { outline: 1px dotted #000; }
+  .tab-page { display: none; padding: 8px; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
+  #tm-apps:checked ~ .tab-apps, #tm-proc:checked ~ .tab-procs, #tm-list:checked ~ .tab-list,
+  #props-general:checked ~ .tab-general, #props-deps:checked ~ .tab-deps { display: block; }
+  #projects .tabs { flex: 1; overflow: auto; }
+  #projects .tab-list { flex: none; padding: 8px 14px; margin: 0; }
+  #projects .table-box { flex: none; margin: 0 0 8px; padding: 0; max-height: 50vh; overflow: auto; }
+  #processes, #applications { width: 100%; font-size: 12px; cursor: default; }
+  #processes th, #applications th { position: sticky; top: 0; background: #c0c0c0; text-align: left; font-weight: normal; padding: 2px 6px; border: 1px solid; border-color: #fff #404040 #404040 #fff; }
+  #processes td, #applications td { padding: 2px 6px; white-space: nowrap; }
+  #processes tr.picked td, #applications tr.picked td { background: #000080; color: #fff; }
+  .tab-procs .buttons { padding: 0; }
+  #props-list { margin: 0; font: 12px/1.5 "Lucida Console", "Courier New", monospace; white-space: pre-wrap; }
+  .msg-body { display: flex; gap: 12px; align-items: flex-start; padding: 14px 12px 4px; }
+  .msg-body p { margin: 0; white-space: pre-line; }
+  .msg-icon { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #f0c800; color: #000; font: bold 18px/28px Verdana, sans-serif; text-align: center; }
+  .msg-icon.stop { background: #d00; color: #fff; }
+  .msg-icon.info { background: #000080; color: #fff; font-family: Georgia, serif; font-style: italic; }
+  .ctxmenu { display: none; position: fixed; z-index: 15000; min-width: 140px; padding: 2px; }
+  .ctxmenu.open { display: flex; flex-direction: column; }
+  .ctxmenu button { padding: 5px 18px; background: none; border: 0; color: #000; font: 12px Verdana, sans-serif; text-align: left; cursor: default; }
+  .ctxmenu button:hover, .ctxmenu button:focus { background: #000080; color: #fff; outline: none; }
+  .shortcut { -webkit-touch-callout: none; }
+  button.x { padding: 0; cursor: pointer; }
+  .dialog form { display: flex; gap: 14px; padding: 14px 12px 10px; }
+  .dialog form label { display: block; margin: 4px 0; }
+  .buttons { display: flex; gap: 6px; justify-content: flex-end; padding: 0 12px 10px; }
+  .btn { min-width: 70px; padding: 3px 8px; background: #c0c0c0; color: #000; font: 12px Verdana, sans-serif; text-align: center; text-decoration: none; border: 2px solid; border-color: #fff #404040 #404040 #fff; cursor: pointer; }
+  .btn:visited { color: #000; }
+  .btn:active { border-color: #404040 #fff #fff #404040; }
+
+  #mirror-win { top: 40px; width: auto; max-width: calc(100% - 16px); }
+  #mirror-screen { margin: 4px; padding: 4px; background: #000; color: #33ff66; font: clamp(3.6px, 1.05vw, 8px)/1 "Courier New", monospace; letter-spacing: 0; white-space: pre; overflow: hidden; }
+  #mirror-status { padding: 2px 6px 4px; font-size: 11px; }
+  #mirror-screen .cross, .cross-key { color: #fff; background: #c00; font-weight: bold; }
+  .cross-key { padding: 0 3px; }
+  .mirror-info { display: flex; flex-direction: column; padding: 0 6px 6px; font-size: 11px; }
+  #mirror-requests { max-height: 90px; overflow: auto; margin: 0 6px 8px; padding: 4px; background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; font: 10px/1.3 "Lucida Console", "Courier New", monospace; white-space: pre-wrap; word-break: break-all; }
+
+  .fullscreen { display: none; position: fixed; inset: 0; z-index: 10000; background: #000; }
+  .fullscreen:target { display: flex; }
+  #off { flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #ff8c00; font: bold 28px/1.3 "Courier New", monospace; text-align: center; padding: 16px; }
+  #off a { color: #ff8c00; }
+  #off small { font-size: 15px; color: #c0c0c0; }
+  #off small a { color: #c0c0c0; }
+  #post pre { margin: 0; padding: 24px; color: #c0c0c0; font: 15px/1.6 "Courier New", monospace; white-space: pre-wrap; }
+  #dos { overflow: auto; }
+  #dos pre { margin: 0; padding: 20px 12px; color: #c0c0c0; font: min(14px, 2.2vw)/1.35 "Lucida Console", "Courier New", monospace; white-space: pre; }
+  #dos a { color: #fff; }
+  #dos .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  #post pre span { opacity: 0; animation: show 0s forwards; }
+  #post a { color: #fff; }
+  @keyframes show { to { opacity: 1; } }
+
+  @media (max-width: 900px) {
+    .desk { position: static; display: flex; flex-wrap: wrap; align-items: flex-start; padding: 8px 8px 60px; }
+    .shortcut::after { display: none !important; }
+    .desk > * { position: relative !important; left: auto !important; top: auto !important; }
+    .note { width: 100%; transform: none; margin-bottom: 10px; }
+    .defrag-head { display: none; }
+    #defrag { width: auto; left: 8px; right: 8px; }
+  }
+  @media (max-width: 560px) {
+    .app { inset: 8px 8px 44px; }
+    .hello { font-size: 44px; }
+    .split tr { display: flex; flex-direction: column; }
+    .split td { display: block; }
+    .split td.text { order: -1; }
+    .me { width: 160px; }
+    .start { white-space: nowrap; padding: 2px 5px; font-size: 12px; }
+    .start, .btn { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+    .x { min-width: 30px; height: 26px; line-height: 22px; }
+    .tabs > label { padding: 6px 10px; }
+    .clock { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="lasso"></div>
+
+<div class="window ctxmenu" id="ctxmenu" role="menu">
+  <button id="ctx-open" role="menuitem"><b>Open</b></button>
+  <button id="ctx-props" role="menuitem">Properties</button>
+</div>
+
+<div class="desk">
+  <div class="note" style="left:12%;top:4%">
+    <b>Hi! I'm Mateo Pérez Guzmán.</b><br>
+    Cofounder of FixedGap, engineering intern at MITO AI, student in Madrid.<br><br>
+    &rarr; Start with <a href="#about"><b>About me</b></a>.<br><br>
+    Everything else on this desktop is stuff I've built, places I've been and photos. Click anything. Drag things around.<br><br>
+    <i>Lost? Run <a href="#defrag">defrag</a>.</i>
+  </div>
+  <a class="shortcut starthere" style="left:1%;top:2%" href="#about" data-diz="ABOUT_ME.HTM  <- START HERE&#10;who I am, in 10 seconds"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="10" fill="#c0c0c0" stroke="#000" stroke-width="1"/><rect x="3" y="3" width="10" height="6" fill="#008080"/><rect x="5" y="12" width="6" height="1" fill="#000"/><rect x="3" y="13" width="10" height="2" fill="#c0c0c0" stroke="#000" stroke-width="1"/></svg></span><span class="badge">START HERE</span><span class="label">About me</span></a>
+  <a class="shortcut" style="left:1%;top:17%" href="#projects" data-diz="PROJECTS&#10;everything I've built&#10;and everything I've won"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#ffd700" stroke="#000"/><rect x="1" y="2" width="6" height="2" fill="#ffd700" stroke="#000"/><rect x="2" y="6" width="12" height="1" fill="#fff6a0"/></svg></span><span class="label">Projects</span></a>
+  <a class="shortcut" style="left:1%;top:31%" href="#photos" data-diz="PHOTOS&#10;Boston, Harvard, hackathons,&#10;the office and the glove"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#808080" stroke="#000"/><rect x="5" y="2" width="5" height="2" fill="#808080" stroke="#000"/><circle cx="8" cy="9" r="3" fill="#000080" stroke="#000"/><rect x="11" y="5" width="2" height="1" fill="#ff0"/></svg></span><span class="label">Photos</span></a>
+  <a class="shortcut" style="left:1%;top:45%" href="#press" data-diz="PRESS.TXT&#10;The Objective&#10;Tribuna Complutense (x2)"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="4" y="3" width="8" height="2" fill="#000"/><rect x="4" y="7" width="8" height="1" fill="#808080"/><rect x="4" y="9" width="8" height="1" fill="#808080"/><rect x="4" y="11" width="5" height="1" fill="#808080"/></svg></span><span class="label">Press</span></a>
+  <a class="shortcut" style="left:1%;top:59%" href="#contact" data-diz="CONTACT&#10;email, GitHub, LinkedIn"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#fff" stroke="#000"/><path d="M1 3 L8 9 L15 3" fill="none" stroke="#000"/></svg></span><span class="label">Contact</span></a>
+  <a class="shortcut" style="left:1%;top:73%" href="#site" data-diz="README.TXT&#10;how this site is made"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><rect x="5" y="4" width="6" height="1" fill="#000"/><rect x="5" y="6" width="6" height="1" fill="#000"/><rect x="5" y="8" width="4" height="1" fill="#000"/></svg></span><span class="label">readme.txt</span></a>
+  <a class="shortcut" style="left:92%;top:38%" href="#mirror" data-diz="MIRROR.EXE&#10;you, in green ASCII, from your webcam&#10;processed on your computer, never sent"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><path d="M1 8 Q8 1 15 8 Q8 15 1 8 Z" fill="#fff" stroke="#000"/><circle cx="8" cy="8" r="3" fill="#2a9d3a" stroke="#000"/><circle cx="8" cy="8" r="1.2" fill="#000"/></svg></span><span class="label">mirror.exe</span></a>
+  <a class="shortcut" style="left:12%;top:86%" href="#source" data-diz="SOURCE.EXE&#10;this page's real code, in Notepad&#10;hand-written, 0 frameworks"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="2" y="1" width="12" height="2" fill="#000080"/><rect x="4" y="5" width="3" height="1" fill="#000"/><rect x="5" y="7" width="5" height="1" fill="#000"/><rect x="5" y="9" width="4" height="1" fill="#000"/><rect x="4" y="11" width="3" height="1" fill="#000"/></svg></span><span class="label">source.exe</span></a>
+  <a class="shortcut" style="left:22%;top:88%" href="#network" data-diz="NETWORK NEIGHBORHOOD&#10;every logo on this desktop,&#10;grouped by how it relates to me"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="2" width="6" height="5" fill="#c0c0c0" stroke="#000"/><rect x="2" y="3" width="4" height="3" fill="#008080"/><rect x="9" y="2" width="6" height="5" fill="#c0c0c0" stroke="#000"/><rect x="10" y="3" width="4" height="3" fill="#008080"/><rect x="4" y="7" width="1" height="4" fill="#000"/><rect x="11" y="7" width="1" height="4" fill="#000"/><rect x="2" y="11" width="12" height="1" fill="#000"/><rect x="5" y="12" width="6" height="3" fill="#c0c0c0" stroke="#000"/></svg></span><span class="label">Network Neighborhood</span></a>
+  <a class="shortcut" style="left:1%;top:87%" href="#defrag" data-diz="DEFRAG.EXE&#10;sorts this mess into&#10;built / founded / won / lived / press"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="2" height="2" fill="#1e5bd8"/><rect x="6" y="4" width="2" height="2" fill="#d42020"/><rect x="9" y="4" width="2" height="2" fill="#f0c800"/><rect x="3" y="7" width="2" height="2" fill="#2a9d3a"/><rect x="6" y="7" width="2" height="2" fill="#fff"/><rect x="9" y="7" width="2" height="2" fill="#1e5bd8"/><rect x="3" y="10" width="8" height="2" fill="#000080"/></svg></span><span class="label">Defrag</span></a>
+  <a class="shortcut" style="left:36%;top:6%" href="https://fixedgap.com" data-net="work" data-diz="FIXEDGAP  (cofounder, team of 5)&#10;stroke rehab from a laptop webcam&#10;runs in the browser, video stays home" data-kind="founded"><span class="tile"><img src="img/logos/fixedgap.jpg" alt=""></span><span class="label">FixedGap</span></a>
+  <a class="shortcut" style="left:47%;top:16%" href="https://mito.ai" data-net="work" data-diz="MITO AI  (engineering intern)&#10;building the platform, leading projects&#10;built MITO Inbox, -€4K/mo LLM costs" data-kind="built"><span class="tile"><img src="img/logos/mito.svg" alt=""></span><span class="label">MITO AI</span></a>
+  <a class="shortcut" style="left:61%;top:4%" href="https://lsvp.com" data-net="nearby" data-via="mito.ai" data-diz="LIGHTSPEED&#10;backs MITO AI, where I work&#10;(not my investor)" data-kind="nearby"><span class="tile"><img src="img/logos/lightspeed.svg" alt=""></span><span class="label">Lightspeed</span></a>
+  <a class="shortcut" style="left:63%;top:9%" href="https://www.kfund.vc" data-net="nearby" data-via="mito.ai" data-diz="KFUND&#10;backs MITO AI, where I work&#10;(not my investor)" data-kind="nearby"><span class="tile"><img src="img/logos/kfund.svg" alt=""></span><span class="label">Kfund</span></a>
+  <a class="shortcut diz-left" style="left:80%;top:6%" href="https://www.harvard.edu" data-net="won" data-diz="HARVARD HSIL&#10;hackathon + venture program, 2026&#10;2nd of 1,350+ teams, Boston" data-kind="won"><span class="tile"><img src="img/logos/harvard.svg" alt=""></span><span class="label">Harvard</span></a>
+  <a class="shortcut diz-left" style="left:89%;top:23%" href="https://hsph.harvard.edu" data-net="won" data-diz="HARVARD T.H. CHAN SCHOOL&#10;runs the HSIL venture program&#10;top 30 of 14,000+" data-kind="won"><span class="tile"><img src="img/logos/harvard-chan.png" alt=""></span><span class="label">Harvard Chan</span></a>
+  <a class="shortcut diz-left" style="left:91%;top:4%" href="https://rcc.harvard.edu" data-net="nearby" data-via="Harvard HSIL" data-diz="REAL COLEGIO COMPLUTENSE&#10;at Harvard: ran the accelerator&#10;with HSIL, spring 2026" data-kind="won"><span class="tile"><img src="img/logos/rcc.png" alt=""></span><span class="label">Real Colegio Complutense</span></a>
+  <a class="shortcut diz-left" style="left:77%;top:37%" href="https://www.ucm.es" data-net="studied" data-diz="UNIVERSIDAD COMPLUTENSE&#10;my uni: CS + Business, Madrid&#10;expecting to graduate in 2028" data-kind="lived"><span class="tile"><img src="img/logos/ucm.png" alt=""></span><span class="label">Complutense</span></a>
+  <a class="shortcut" style="left:40%;top:35%" href="https://www.comunidad.madrid/hospital/gregoriomaranon/" data-net="built-with" data-diz="HOSPITAL GREGORIO MARAÑÓN&#10;we designed FixedGap with&#10;its stroke team" data-kind="founded"><span class="tile"><img src="img/logos/gregorio-maranon.png" alt=""></span><span class="label">Gregorio Mara&ntilde;&oacute;n</span></a>
+  <a class="shortcut" style="left:55%;top:44%" href="https://cursor.com" data-net="won" data-diz="CURSOR AI HACKATHON&#10;1st place, March 2026&#10;NeuroTrace, 100+ teams" data-kind="won"><span class="tile"><img src="img/logos/cursor.png" alt=""></span><span class="label">Cursor</span></a>
+  <a class="shortcut" style="left:58%;top:50%" href="https://www.ie.edu" data-net="won" data-diz="IE UNIVERSITY&#10;where the Cursor hackathon was&#10;(Madrid)" data-kind="won"><span class="tile"><img src="img/logos/ie.jpg" alt=""></span><span class="label">IE University</span></a>
+  <a class="shortcut diz-left" style="left:86%;top:51%" href="https://preply.com" data-net="won" data-diz="PREPLY TRACK, PROJECT EUROPE&#10;2nd place, Barcelona, Apr 2026&#10;scored tutor conversations" data-kind="won"><span class="tile"><img src="img/logos/preply.png" alt=""></span><span class="label">Preply</span></a>
+  <a class="shortcut diz-left" style="left:73%;top:70%" href="https://www.pillar.vc" data-net="won" data-diz="PILLAR VC, BOSTON&#10;where the HSIL final was held&#10;we got 2nd" data-kind="won"><span class="tile"><img src="img/logos/pillar.png" alt=""></span><span class="label">Pillar VC</span></a>
+  <a class="shortcut" style="left:45%;top:72%" href="https://aws.amazon.com" data-net="ran-on" data-diz="AWS&#10;what Galeo's anomaly detection&#10;and telemetry ran on" data-kind="built"><span class="tile"><img src="img/logos/aws.png" alt=""></span><span class="label">AWS</span></a>
+  <a class="shortcut" style="left:58%;top:27%" href="https://theobjective.com" data-net="wrote-about" data-diz="THE OBJECTIVE&#10;wrote about FixedGap's glove&#10;April 2026" data-kind="press"><span class="tile"><img src="img/logos/theobjective.webp" alt=""></span><span class="label">The Objective</span></a>
+  <a class="shortcut" style="left:25%;top:45%" href="img/pillar.jpg" data-diz="BOSTON_2ND_PLACE.JPG&#10;HSIL Demo Day, June 2026&#10;2nd of 1,350+ teams" data-kind="won"><span class="tile photo"><img src="img/pillar.jpg" alt=""></span><span class="label">boston_2nd_place.jpg</span></a>
+  <a class="shortcut" style="left:13%;top:57%" href="img/me.png" data-diz="ME_AT_HBS.PNG&#10;Harvard Business School&#10;the week in Boston" data-kind="lived"><span class="tile photo"><img src="img/me.png" alt=""></span><span class="label">me_at_hbs.png</span></a>
+  <a class="shortcut" style="left:33%;top:61%" href="img/madrid-hub.jpg" data-diz="MADRID_HUB_WIN.JPG&#10;1st, Harvard HSIL hackathon&#10;Madrid hub, April 2026" data-kind="won"><span class="tile photo"><img src="img/madrid-hub.jpg" alt=""></span><span class="label">madrid_hub_win.jpg</span></a>
+  <a class="shortcut" style="left:60%;top:82%" href="img/cursor-team.jpg" data-diz="CURSOR_HACKATHON.JPG&#10;1st place, IE University&#10;March 2026" data-kind="won"><span class="tile photo"><img src="img/cursor-team.jpg" alt=""></span><span class="label">cursor_hackathon.jpg</span></a>
+  <a class="shortcut" style="left:21%;top:76%" href="img/prototype.jpg" data-diz="GLOVE_V1.JPG&#10;FixedGap v1: a sensor glove&#10;we replaced it with a webcam" data-kind="founded"><span class="tile photo"><img src="img/prototype.jpg" alt=""></span><span class="label">glove_v1.jpg</span></a>
+  <a class="shortcut diz-left" style="left:97%;top:58%" href="img/office.jpg" data-diz="OFFICE.JPG&#10;the FixedGap office, Madrid" data-kind="founded"><span class="tile photo"><img src="img/office.jpg" alt=""></span><span class="label">office.jpg</span></a>
+  <a class="shortcut diz-left" style="left:92%;top:82%" href="#trash" data-diz="RECYCLE BIN&#10;1 item: glove_v1.exe"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="3" y="4" width="10" height="11" fill="#c0c0c0" stroke="#000"/><rect x="2" y="2" width="12" height="2" fill="#808080" stroke="#000"/><rect x="5" y="6" width="1" height="7" fill="#808080"/><rect x="8" y="6" width="1" height="7" fill="#808080"/><rect x="11" y="6" width="1" height="7" fill="#808080"/></svg></span><span class="label">Recycle Bin</span></a>
+</div>
+
+<div class="taskbar">
+  <a class="start" href="#about">&#9632; Start (about me)</a>
+  <a class="start" href="#shutdown">Shut Down...</a>
+  <a class="clock" href="#projects" title="Task Manager">Madrid, 2026</a>
+</div>
+
+
+<div class="window dialog" id="shutdown">
+  <div class="title">Shut Down Windows <a class="x" href="#">x</a></div>
+  <form id="shutdown-form">
+    <span class="appicon"><svg width="32" height="32" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="3" y="3" width="10" height="6" fill="#000"/><rect x="5" y="12" width="6" height="1" fill="#000"/><rect x="3" y="13" width="10" height="2" fill="#c0c0c0" stroke="#000"/></svg></span>
+    <div>
+      What do you want the computer to do?
+      <label><input type="radio" name="mode" value="off" checked> Shut down</label>
+      <label><input type="radio" name="mode" value="post"> Restart</label>
+      <label><input type="radio" name="mode" value="dos"> Restart in MS-DOS mode</label>
+    </div>
+  </form>
+  <div class="buttons">
+    <button class="btn" type="submit" form="shutdown-form">OK</button>
+    <a class="btn" href="#">Cancel</a>
+  </div>
+</div>
+
+<div class="fullscreen" id="off">
+  It's now safe to turn off<br>your computer.
+  <small>say hello: <a href="mailto:mateperezguzman@gmail.com">mateperezguzman [at] gmail [dot] com</a></small>
+  <small><a href="#post">[Turn it back on]</a></small>
+</div>
+
+<div class="fullscreen" id="dos">
+<pre>C:\&gt; man mateo
+
+MATEO(1)                    User Commands                    MATEO(1)
+
+NAME
+     mateo - builds things that measure what people usually measure by eye
+
+SYNOPSIS
+     mateo [--fixedgap] [--mito] [--hackathon]
+
+DESCRIPTION
+     Cofounder of FixedGap: stroke rehab from a normal laptop webcam,
+     designed with the stroke team at Hospital Gregorio Marañón.
+     Engineering intern at MITO AI, leading projects and working
+     directly with the founders and the CTO. CS + Business at
+     Universidad Complutense, Madrid. Expecting to graduate in 2028.
+
+OPTIONS
+     --fixedgap   hand tracking in the browser; the video never leaves
+                  the laptop
+     --mito       MITO Inbox (built in 2 weeks), prompt caching (about
+                  €4,000 a month), an agent that spots bad sessions
+     --hackathon  1st, Cursor AI Hackathon; 1st, Harvard HSIL Madrid hub;
+                  2nd of 1,350+ teams, HSIL Demo Day, Boston
+
+SECTIONS
+     .reloc       MAD -&gt; DUB (3 yrs) -&gt; MAD
+
+BUGS
+     glove_v1. See <a href="#trash">C:\RECYCLED</a>.
+
+SEE ALSO
+     <a href="#about">about(1)</a>, <a href="#source">source.exe</a>, <a href="#contact">contact(1)</a>
+
+C:\&gt; <a href="#" class="dos-exit">exit</a><span class="blink">_</span>   <small>(Esc)</small></pre>
+</div>
+
+<div class="fullscreen" id="post">
+<pre><span style="animation-delay:.1s">Mateo 98 BIOS, (C) 2026</span>
+<span style="animation-delay:.5s">CPU: dual-core (Computer Science + Business) @ UCM Madrid</span>
+<span style="animation-delay:1s">Memory test: 3 yrs Ireland ... OK</span>
+<span style="animation-delay:1.5s">Floppy A: glove_v1 ... <a href="#trash">NOT FOUND</a></span>
+
+<span style="animation-delay:2s"><a href="#about">Press DEL for SETUP (who is this guy)</a></span></pre>
+</div>
+
+
+<div class="window app" id="about">
+  <div class="title">about.htm <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <table class="split" cellpadding="0" cellspacing="0">
+    <tr>
+      <td valign="top" width="210">
+        <img class="me" src="img/github.jpg" alt="Mateo">
+        <br>
+        <a class="tbtn" href="#projects"><b>projects</b><i>projects</i></a>
+        <a class="tbtn" href="#photos"><b>photographs</b><i>photos</i></a>
+        <a class="tbtn" href="#press"><b>newspapers</b><i>press</i></a>
+        <a class="tbtn" href="#contact"><b>say hello</b><i>contact</i></a>
+        <a class="tbtn" href="#trash"><b>the glove</b><i>trash</i></a>
+      </td>
+      <td width="18"></td>
+      <td class="text" valign="top">
+        <p class="hello">Hello!</p>
+        <p><b>Mateo P&eacute;rez Guzm&aacute;n</b> welcomes you to the internet.</p>
+        <table class="facts" cellpadding="0" cellspacing="0">
+          <tr><td><b>Building:</b></td><td><img src="img/logos/fixedgap.jpg" height="14" style="vertical-align:-2px" alt=""> <a href="https://fixedgap.com">FixedGap</a> (cofounder)</td></tr>
+          <tr><td><b>Working:</b></td><td><img src="img/logos/mito.svg" height="14" style="vertical-align:-2px" alt=""> <a href="https://mito.ai">MITO AI</a> (engineering intern, leading projects), backed by <img src="img/logos/lightspeed.svg" height="14" style="vertical-align:-2px" alt="Lightspeed"> and <img src="img/logos/kfund.svg" height="14" style="vertical-align:-2px" alt=""> Kfund</td></tr>
+          <tr><td><b>Studying:</b></td><td><img src="img/logos/ucm.png" height="14" style="vertical-align:-2px" alt=""> CS + Business, Complutense. Expecting to graduate in 2028.</td></tr>
+          <tr><td><b>Lived in:</b></td><td>Madrid, Ireland (3 years), Boston (one very good week, <img src="img/logos/harvard.svg" height="14" style="vertical-align:-2px" alt="Harvard"> <img src="img/logos/harvard-chan.png" height="14" style="vertical-align:-2px" alt="Harvard Chan"> <img src="img/logos/rcc.png" height="14" style="vertical-align:-2px" alt="Real Colegio Complutense">)</td></tr>
+          <tr><td><b>Favorite failure:</b></td><td><span data-fact="Favorite failure">a glove</span> (see <a href="#trash">Recycle Bin</a>)</td></tr>
+        </table>
+        <p>I like building things that measure what people usually measure by eye. At FixedGap that's a stroke patient's hand, through a normal laptop webcam, every day, at home. The video never leaves the laptop.</p>
+        <p>At MITO I'm an intern on the engineering team. I work on the platform, lead my own projects and work directly with the founders, Iñaki Berenguer among them, and the CTO.</p>
+        <p>I built the support inbox the <b>whole company</b> uses, and a prompt-caching fix that saves about <b>&euro;4,000 a month</b>. I also wrote the agent that spots customers who had a bad session.</p>
+        <p>I haven't done many hackathons, but I'm on a bit of a winning streak: three firsts and two seconds (see <a href="#projects">projects</a>).</p>
+        <p class="facts-label">facts.txt <small>(the jokes can be edited in <a href="#source" data-hex>source.exe &gt; Hex</a>; the results can't)</small></p>
+<pre id="facts">Name: Mateo Pérez Guzmán
+Favorite failure: a glove
+Lived in: Madrid, Ireland (3 years), Boston (1 very good week)
+HSIL Demo Day, Boston: 2nd of 1,350+ teams
+MITO Inbox: built in 2 weeks
+Prompt caching at MITO: about €4,000/month saved</pre>
+      </td>
+    </tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- @taskmgr -->
+<div class="window app" id="projects">
+  <div class="title">Windows Task Manager: Mateo's projects <span><a class="x src-btn" href="#source" data-jump="taskmgr" title="View the code that draws this window">&lt;/&gt;</a> <a class="x" href="#">x</a></span></div>
+  <div class="tabs">
+    <input type="radio" name="tm-tab" id="tm-apps"><label for="tm-apps">Applications</label>
+    <input type="radio" name="tm-tab" id="tm-proc" checked><label for="tm-proc">Processes</label>
+    <input type="radio" name="tm-tab" id="tm-list"><label for="tm-list">Plain list</label>
+
+    <div class="tab-page tab-apps">
+      <div class="inset table-box">
+        <table id="applications" cellspacing="0"></table>
+      </div>
+      <div class="buttons">
+        <button class="btn" id="switch-to">Switch To</button>
+        <button class="btn" id="end-task">End Task</button>
+      </div>
+      <small>The windows you have open right now, on this page.</small>
+    </div>
+
+    <div class="tab-page tab-procs">
+      <div class="inset table-box">
+        <table id="processes" cellspacing="0">
+          <tr><th>Image name</th><th>Status</th></tr>
+          <tr data-name="fixedgap.exe" data-site="https://fixedgap.com" data-general="Cofounder. Hand tracking for stroke rehab, in the browser, with a normal laptop webcam. The video never leaves the laptop." data-deps="webcam.sys, browser.dll, gregorio_maranon_stroke_team.dll, team(5).dll"><td>fixedgap.exe</td><td>Running</td></tr>
+          <tr data-name="mito_inbox.exe" data-site="https://mito.ai" data-general="Every MITO AI customer's messages, errors and usage in one place. Built in two weeks. The whole company uses it." data-deps=""><td>mito_inbox.exe</td><td>Running</td></tr>
+          <tr data-name="prompt_cache.dll" data-site="https://mito.ai" data-general="Prompt caching at MITO AI. Cut LLM costs by about &euro;4,000 a month." data-deps=""><td>prompt_cache.dll</td><td>-&euro;4,000/mo</td></tr>
+          <tr data-name="bad_session_agent.exe" data-site="https://mito.ai" data-general="An agent at MITO AI that spots customers who had a bad session." data-deps=""><td>bad_session_agent.exe</td><td>Running</td></tr>
+          <tr data-name="ucm_cs_business.exe" data-site="https://www.ucm.es" data-general="Computer Science + Business at Universidad Complutense, Madrid. Expecting to graduate in 2028." data-deps=""><td>ucm_cs_business.exe</td><td>until 2028</td></tr>
+          <tr data-name="ireland.sys" data-general="Lived in Ireland for 3 years." data-deps=""><td>ireland.sys</td><td>3 yrs, loaded</td></tr>
+          <tr data-name="galeo.exe" data-general="Anomaly detection at Galeo (2025-26). Real-time monitoring of 50 production machines, on AWS." data-deps="isolation_forest.dll, aws.dll, machines[50]"><td>galeo.exe</td><td>Exited (0)</td></tr>
+          <tr data-name="curiosity.exe" data-general="The reason for everything else on this list." data-deps=""><td>curiosity.exe</td><td>Realtime</td></tr>
+          <tr data-name="sleep.exe" data-general="Not Responding." data-deps=""><td>sleep.exe</td><td>Not Responding</td></tr>
+          <tr data-name="glove_v1.exe" data-general="FixedGap v1: a glove full of sensors. Replaced by a normal webcam. It's in the Recycle Bin." data-deps="sensors.sys, wires.dll, board.sys"><td>glove_v1.exe</td><td>Deleted</td></tr>
+        </table>
+      </div>
+      <div class="buttons">
+        <button class="btn" id="show-properties">Properties</button>
+        <button class="btn" id="end-process">End Process</button>
+      </div>
+      <small>Double-click a process for its Properties.</small>
+    </div>
+
+    <div class="tab-page tab-list inset">
+    <p><b>Things I've built</b></p>
+    <ul>
+      <li><img src="img/logos/fixedgap.jpg" height="14" style="vertical-align:-2px" alt=""> <b><a href="https://fixedgap.com">FixedGap</a></b> (2026&ndash;now). Hand tracking for stroke rehab, in the browser. Built with the stroke team at <img src="img/logos/gregorio-maranon.png" height="14" style="vertical-align:-2px" alt=""> Hospital Gregorio Mara&ntilde;&oacute;n; preparing a clinical pilot.</li>
+      <li><img src="img/logos/mito.svg" height="14" style="vertical-align:-2px" alt=""> <b>MITO Inbox</b> (2026). Every customer's messages, errors and usage in one place. Built in two weeks.</li>
+      <li><img src="img/logos/mito.svg" height="14" style="vertical-align:-2px" alt=""> <b>Prompt caching at MITO</b> (2026). Cut LLM costs by about &euro;4,000 a month.</li>
+      <li><img src="img/logos/cursor.png" height="14" style="vertical-align:-2px" alt=""> <b>NeuroTrace</b> (2026). Neuromotor markers from 60 seconds of webcam eye tracking.</li>
+      <li><b>Sales-demo agent</b> (2026). Built in 3 hours at the Karumi hackathon.</li>
+      <li><img src="img/logos/preply.png" height="14" style="vertical-align:-2px" alt=""> <b>Tutor conversation scorer</b> (2026). Project Europe, Preply track.</li>
+      <li><img src="img/logos/aws.png" height="14" style="vertical-align:-2px" alt=""> <b>Anomaly detection at Galeo</b> (2025&ndash;26). Real-time monitoring of 50 production machines, on AWS.</li>
+    </ul>
+    <p><b>Things I've won</b></p>
+    <ul>
+      <li><img src="img/logos/harvard-chan.png" height="14" style="vertical-align:-2px" alt=""> <img src="img/logos/pillar.png" height="14" style="vertical-align:-2px" alt=""> 2nd of 1,350+ teams, Harvard HSIL Demo Day, Boston (2026)</li>
+      <li><img src="img/logos/harvard.svg" height="14" style="vertical-align:-2px" alt=""> <img src="img/logos/ucm.png" height="14" style="vertical-align:-2px" alt=""> 1st, Harvard HSIL Hackathon, Madrid hub (2026)</li>
+      <li><img src="img/logos/harvard-chan.png" height="14" style="vertical-align:-2px" alt=""> Top 30 of 14,000+, Harvard HSIL venture program (2026)</li>
+      <li><img src="img/logos/ucm.png" height="14" style="vertical-align:-2px" alt=""> Best Scientific Impact, UCM Entrepreneurship Awards (2026)</li>
+      <li><img src="img/logos/cursor.png" height="14" style="vertical-align:-2px" alt=""> <img src="img/logos/ie.jpg" height="14" style="vertical-align:-2px" alt=""> 1st, Cursor AI Hackathon (2026)</li>
+      <li>1st, Karumi Hackathon (2026)</li>
+      <li><img src="img/logos/preply.png" height="14" style="vertical-align:-2px" alt=""> 2nd, Project Europe, Preply track (2026)</li>
+    </ul>
+    </div>
+  </div>
+</div>
+
+<!-- @mirror -->
+<div class="window dialog" id="mirror">
+  <div class="title">mirror.exe <a class="x" href="#">x</a></div>
+  <div class="msg-body"><span class="msg-icon">!</span><p>This program will look at you.<br>Video is processed <b>on this computer</b> and never sent.</p></div>
+  <div class="buttons">
+    <button class="btn" id="mirror-allow">Allow</button>
+    <a class="btn" href="#">Chicken out</a>
+  </div>
+</div>
+
+<div class="window dialog" id="mirror-win">
+  <div class="title">mirror.exe - pid 4096 /dev/video0 <button class="x" id="mirror-close">x</button></div>
+  <pre id="mirror-screen"></pre>
+  <div id="mirror-status"></div>
+  <div class="mirror-info">
+    <small><b class="cross-key">+</b> = centre of movement (frame difference, not hand tracking)</small>
+    <small>Tip: turn off your wifi. I'll keep watching.</small>
+    <small>Same principle as <a href="https://fixedgap.com">FixedGap</a>: processed here, never sent. v1 was a glove. It's in the <a href="#trash">Recycle Bin</a>.</small>
+  </div>
+  <div class="buttons">
+    <button class="btn" id="mirror-show">Show requests</button>
+    <button class="btn" id="mirror-save">Save you.txt</button>
+  </div>
+  <pre id="mirror-requests" hidden></pre>
+</div>
+
+<div class="window dialog" id="props">
+  <div class="title"><span id="props-title">Properties</span> <button class="x" data-close>x</button></div>
+  <div class="tabs">
+    <input type="radio" name="props-tab" id="props-general" checked><label for="props-general">General</label>
+    <input type="radio" name="props-tab" id="props-deps"><label for="props-deps">Dependencies</label>
+    <div class="tab-page tab-general"><b id="props-name"></b><p id="props-text"></p><a id="props-site" href="#">Website</a></div>
+    <div class="tab-page tab-deps"><pre id="props-list"></pre></div>
+  </div>
+  <div class="buttons"><button class="btn" data-close>OK</button></div>
+</div>
+
+<div class="window dialog" id="msgbox">
+  <div class="title"><span id="msg-title">Task Manager</span> <button class="x" data-close>x</button></div>
+  <div class="msg-body"><span id="msg-icon" class="msg-icon">!</span><p id="msg-text"></p></div>
+  <div class="buttons"><button class="btn" data-close>OK</button></div>
+</div>
+
+
+<div class="window app" id="photos">
+  <div class="title">photos (14 files) <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <table class="photos" border="1" cellpadding="4" cellspacing="0" width="100%">
+    <tr>
+      <td width="33%" valign="top"><a href="img/pillar.jpg"><img src="img/pillar.jpg" alt="2nd place, Boston"></a><small>2nd place, Boston</small></td>
+      <td width="33%" valign="top"><a href="img/me.png"><img src="img/me.png" alt="Harvard Business School"></a><small>Harvard Business School</small></td>
+      <td width="33%" valign="top"><a href="img/harvard-chan.jpg"><img src="img/harvard-chan.jpg" alt="Harvard Chan School"></a><small>Harvard Chan School</small></td>
+    </tr>
+    <tr>
+      <td valign="top"><a href="img/madrid-hub.jpg"><img src="img/madrid-hub.jpg" alt="Winning the Madrid hub"></a><small>Winning the Madrid hub</small></td>
+      <td valign="top"><a href="img/press-boston.jpg"><img src="img/press-boston.jpg" alt="Mass General"></a><small>Mass General</small></td>
+      <td valign="top"><a href="img/hbs.jpg"><img src="img/hbs.jpg" alt="The team at HBS"></a><small>The team at HBS</small></td>
+    </tr>
+    <tr>
+      <td valign="top"><a href="img/awards-ucm.jpg"><img src="img/awards-ucm.jpg" alt="UCM award"></a><small>UCM award</small></td>
+      <td valign="top"><a href="img/awards-pillar.jpg"><img src="img/awards-pillar.jpg" alt="Pillar VC"></a><small>Pillar VC</small></td>
+      <td valign="top"><a href="img/cursor-team.jpg"><img src="img/cursor-team.jpg" alt="Cursor hackathon"></a><small>Cursor hackathon</small></td>
+    </tr>
+    <tr>
+      <td valign="top"><a href="img/cursor-stage.jpg"><img src="img/cursor-stage.jpg" alt="NeuroTrace demo"></a><small>NeuroTrace demo</small></td>
+      <td valign="top"><a href="img/cursor-ie.jpg"><img src="img/cursor-ie.jpg" alt="100+ teams, 24 hours"></a><small>100+ teams, 24 hours</small></td>
+      <td valign="top"><a href="img/cursor-winner.jpg"><img src="img/cursor-winner.jpg" alt="We won"></a><small>We won</small></td>
+    </tr>
+    <tr>
+      <td valign="top"><a href="img/office.jpg"><img src="img/office.jpg" alt="FixedGap office"></a><small>FixedGap office</small></td>
+      <td valign="top"><a href="img/hackathon-table.jpg"><img src="img/hackathon-table.jpg" alt="Hackathon night"></a><small>Hackathon night</small></td>
+      <td valign="top"><a href="img/pitch.jpg"><img src="img/pitch.jpg" alt="Pitching"></a><small>Pitching</small></td>
+    </tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="window app" id="press">
+  <div class="title">press.txt <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <ul>
+      <li><img src="img/logos/theobjective.webp" height="14" style="vertical-align:-2px" alt=""> <a href="https://theobjective.com/sociedad/ciencia/2026-04-21/seis-emprendedores-guante-recuperacion-ictus/">Seis emprendedores crean un guante para evaluar la recuperaci&oacute;n despu&eacute;s de un ictus</a> (The Objective)</li>
+      <li><img src="img/logos/ucm.png" height="14" style="vertical-align:-2px" alt=""> <a href="https://tribuna.ucm.es/news/cuatro-complutenses-equipo-ganador-hackathon-universidad-harvard-celebrado-ucm">Cuatro complutenses, n&uacute;cleo del equipo ganador del hackathon de Harvard</a> (Tribuna Complutense)</li>
+      <li><img src="img/logos/ucm.png" height="14" style="vertical-align:-2px" alt=""> <a href="https://tribuna.ucm.es/news/el-equipo-de-la-ucm-segundo-en-el-harvard-health-systems-innovation-lab-hackathon-2026">El equipo de la UCM, segundo en el Harvard HSIL Hackathon 2026</a> (Tribuna Complutense)</li>
+    </ul>
+  </div>
+</div>
+
+
+
+
+<div class="window app" id="contact">
+  <div class="title">contact <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <p><b>Say hello.</b> Email is best.</p>
+    <p>
+      e-mail: <a href="mailto:mateperezguzman@gmail.com">mateperezguzman [at] gmail [dot] com</a><br>
+      github: <a href="https://github.com/mpchachi">mpchachi</a><br>
+      linkedin: <a href="https://linkedin.com/in/mateoperezguzman">mateoperezguzman</a>
+    </p>
+  </div>
+</div>
+
+
+<!-- @glove -->
+<div class="window app" id="trash">
+  <div class="title">Recycle Bin (1 item) <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <table class="split" cellpadding="0" cellspacing="0">
+    <tr>
+      <td valign="top" width="240"><a href="img/prototype.jpg"><img class="pic" src="img/prototype.jpg" width="220" alt="The glove"></a></td>
+      <td width="14"></td>
+      <td valign="top">
+        <p><b>glove_v1.exe</b><br><small>Deleted: April 2026</small></p>
+        <p>The first version of FixedGap was a glove full of sensors, wires and a board. It worked, but there were already a thousand hardware tools for rehab.</p>
+        <p>We wanted zero friction: anyone, measured with the laptop they already have. So we threw the glove away.</p>
+        <p><a href="#about">Restore?</a> No.</p>
+        <p><button class="btn" id="glove-run">Run glove_v1.exe</button> <button class="btn" id="glove-empty">Empty Recycle Bin</button></p>
+      </td>
+    </tr>
+    </table>
+  </div>
+</div>
+
+<div class="window dialog" id="glove-setup">
+  <div class="title">InstallShield Wizard</div>
+  <div class="msg-body"><p>Calibrating glove_v1...<br><small>Please keep your hand still.</small></p></div>
+  <div class="progress setup-bar"><div id="glove-bar"></div></div>
+</div>
+
+<div class="window dialog" id="glove-crash">
+  <div class="title">glove_v1.exe <button class="x" data-close>x</button></div>
+  <div class="msg-body"><span class="msg-icon stop">x</span><p>This program has performed an illegal operation and will be shut down.<br><br>If the problem persists, contact the program vendor.</p></div>
+  <details class="crash-details">
+    <summary class="btn">Details &gt;&gt;</summary>
+<pre class="crash-log">drwtsn32.log
+Application exception occurred:
+    App: glove_v1.exe (FixedGap v1)
+    Exception: the user has to put something on their hand
+
+Cause:
+    The first version was a glove full of sensors. It worked, but there were already a thousand hardware tools for rehab.
+    We wanted zero friction: anyone, measured with the laptop they already have.
+
+Resolution:
+    moved to a plain webcam, runs fully in the browser
+    -> <a href="https://fixedgap.com">fixedgap.com</a>
+
+Crash screenshot:</pre>
+    <img class="pic crash-shot" src="img/prototype.jpg" alt="glove_v1.jpg: the sensor glove">
+    <p><button class="btn" id="open-devmgr">Open Device Manager...</button></p>
+  </details>
+  <div class="buttons"><button class="btn" data-close>Close</button></div>
+</div>
+
+<div class="window dialog" id="devmgr">
+  <div class="title">Device Manager <button class="x" data-close>x</button></div>
+  <ul class="devices">
+    <li>Human Interface Devices
+      <ul><li><span class="dev-warn">!</span> <b>Sensor Glove v1</b><br><span class="dev-error">Code 43: Windows has stopped this device because it has reported problems.</span><br><button class="btn" id="update-driver">Update Driver...</button> <span id="driver-status"></span></li></ul>
+    </li>
+    <li>Imaging devices
+      <ul><li><span class="dev-ok">&#10003;</span> <b>Generic USB Webcam</b><br>This device is working properly.<br><button class="btn" id="test-webcam">Test device</button></li></ul>
+    </li>
+  </ul>
+</div>
+
+
+<!-- @defrag -->
+<div class="window app" id="defrag">
+  <div class="title">Defragmenting Mateo (C:) <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <div id="blocks"></div>
+    <div class="progress"><div id="defrag-bar"></div></div>
+    <div id="defrag-status">Ready. Mateo (C:) is badly fragmented.</div>
+    <p class="legend"><span class="k-built"></span>built<span class="k-founded"></span>founded<span class="k-won"></span>won<span class="k-lived"></span>studied/lived<span class="k-press"></span>press<span class="k-nearby"></span>nearby, not mine<span class="k-glove"></span>glove v1</p>
+  </div>
+  <div class="buttons">
+    <button class="btn" id="defrag-start">Start</button>
+    <button class="btn" id="defrag-undo" disabled>Undo</button>
+  </div>
+</div>
+
+
+<!-- @network -->
+<div class="window app" id="network">
+  <div class="title">Network Neighborhood <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <p>Every logo on this desktop, grouped by how it relates to me. Click one to ping it.</p>
+    <div id="net-list"></div>
+    <pre id="net-log">C:\&gt; _</pre>
+  </div>
+</div>
+
+
+<!-- @source -->
+<div class="window app" id="source">
+  <div class="title">index.html - Notepad <a class="x" href="#">x</a></div>
+  <div class="menubar">
+    <label class="goto">Go to: <select id="source-goto"><option value="">(top)</option><option>taskmgr</option><option>defrag</option><option>mirror</option><option>glove</option><option>network</option><option>source</option></select></label>
+    <a class="btn src-here" href="#source" data-jump="source" title="The code of this Notepad">&lt;/&gt;</a>
+    <button class="btn" id="view-hex">View: Hex</button>
+  </div>
+  <div class="inset source-box"><pre id="source-text"></pre></div>
+  <div class="inset hex-box" id="hex-view"></div>
+  <div class="statusbar" id="source-status"></div>
+</div>
+
+
+<div class="window app" id="site">
+  <div class="title">readme.txt <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <p>Hand-written HTML, CSS and JavaScript. No frameworks, no build step, no tracking.</p>
+    <p>The windows open with plain links. The icons are drawn by hand. Each program is one small file in <code>js/</code>. Read them in <a href="#source">source.exe</a>.</p>
+    <p>Made in Madrid, November 2026.</p>
+  </div>
+</div>
+
+
+<script src="js/desktop.js"></script>
+<script src="js/dialogs.js"></script>
+<script src="js/defrag.js"></script>
+<script src="js/taskmgr.js"></script>
+<script src="js/mirror.js"></script>
+<script src="js/glove.js"></script>
+<script src="js/source.js"></script>
+<script src="js/hex.js"></script>
+<script src="js/contextmenu.js"></script>
+<script src="js/network.js"></script>
+</body>
+</html>
+<!-- 55 AA -->
