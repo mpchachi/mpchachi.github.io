@@ -130,8 +130,7 @@
   .legend span { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 8px; border: 1px solid #000; }
   .progress { height: 12px; margin: 6px 0; border: 2px solid; border-color: #808080 #fff #fff #808080; background: #fff; }
   .progress div { width: 0; height: 100%; background: #000080; }
-  .desk.defragged .note { display: none; }
-  .defrag-head { position: absolute; top: 4px; padding: 1px 6px; background: rgba(0, 0, 0, .4); color: #fff; font: bold 11px Verdana, sans-serif; }
+  .defrag-head { position: absolute; padding: 1px 6px; background: rgba(0, 0, 0, .4); color: #fff; font: bold 11px Verdana, sans-serif; }
 
   .dialog { display: none; position: fixed; left: 50%; top: 30%; width: 320px; max-width: calc(100% - 16px); transform: translateX(-50%); z-index: 9000; }
   .dialog:target, .dialog.open { display: block; }
@@ -238,7 +237,7 @@
     .shortcut::after { display: none !important; }
     .desk > * { position: relative !important; left: auto !important; top: auto !important; }
     .note { width: 100%; transform: none; margin-bottom: 10px; }
-    .defrag-head { display: none; }
+    .defrag-head { width: 100%; box-sizing: border-box; margin: 10px 0 4px; }
     #defrag { width: auto; left: 8px; right: 8px; }
   }
   @media (max-width: 560px) {
@@ -272,7 +271,7 @@
     &rarr; Start with <a href="#about"><b>About me</b></a>.<br>
     &rarr; Or go straight to <a href="#projects"><b>my projects</b></a>.<br><br>
     Everything else on this desktop is stuff I've built, places I've been and photos. Click anything. Drag things around.<br><br>
-    <i>Lost? Run <a href="#defrag">defrag</a>.</i>
+    <i>Too tidy? <a href="#defrag">Make a mess</a>.</i>
   </div>
   <a class="shortcut starthere" style="left:1%;top:2%" href="#about" data-diz="ABOUT_ME.HTM  <- START HERE&#10;who I am, in 10 seconds"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="10" fill="#c0c0c0" stroke="#000" stroke-width="1"/><rect x="3" y="3" width="10" height="6" fill="#008080"/><rect x="5" y="12" width="6" height="1" fill="#000"/><rect x="3" y="13" width="10" height="2" fill="#c0c0c0" stroke="#000" stroke-width="1"/></svg></span><span class="badge">START HERE</span><span class="label">About me</span></a>
   <a class="shortcut" style="left:1%;top:17%" href="#projects" data-diz="PROJECTS&#10;everything I've built&#10;and everything I've won"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#ffd700" stroke="#000"/><rect x="1" y="2" width="6" height="2" fill="#ffd700" stroke="#000"/><rect x="2" y="6" width="12" height="1" fill="#fff6a0"/></svg></span><span class="label">Projects</span></a>
@@ -282,10 +281,10 @@
   <a class="shortcut" style="left:1%;top:45%" href="#press" data-diz="PRESS.TXT&#10;The Objective&#10;Tribuna Complutense (x2)"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="4" y="3" width="8" height="2" fill="#000"/><rect x="4" y="7" width="8" height="1" fill="#808080"/><rect x="4" y="9" width="8" height="1" fill="#808080"/><rect x="4" y="11" width="5" height="1" fill="#808080"/></svg></span><span class="label">Press</span></a>
   <a class="shortcut" style="left:1%;top:59%" href="#contact" data-diz="CONTACT&#10;email, GitHub, LinkedIn"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#fff" stroke="#000"/><path d="M1 3 L8 9 L15 3" fill="none" stroke="#000"/></svg></span><span class="label">Contact</span></a>
   <a class="shortcut" style="left:1%;top:73%" href="#site" data-diz="README.TXT&#10;how this site is made"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><rect x="5" y="4" width="6" height="1" fill="#000"/><rect x="5" y="6" width="6" height="1" fill="#000"/><rect x="5" y="8" width="4" height="1" fill="#000"/></svg></span><span class="label">readme.txt</span></a>
-  <a class="shortcut" style="left:92%;top:38%" href="#mirror" data-diz="MIRROR.EXE&#10;you, in green ASCII, from your webcam&#10;processed on your computer, never sent"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><path d="M1 8 Q8 1 15 8 Q8 15 1 8 Z" fill="#fff" stroke="#000"/><circle cx="8" cy="8" r="3" fill="#2a9d3a" stroke="#000"/><circle cx="8" cy="8" r="1.2" fill="#000"/></svg></span><span class="label">mirror.exe</span></a>
-  <a class="shortcut" style="left:12%;top:86%" href="#source" data-diz="SOURCE.EXE&#10;this page's real code, in Notepad&#10;hand-written, 0 frameworks"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="2" y="1" width="12" height="2" fill="#000080"/><rect x="4" y="5" width="3" height="1" fill="#000"/><rect x="5" y="7" width="5" height="1" fill="#000"/><rect x="5" y="9" width="4" height="1" fill="#000"/><rect x="4" y="11" width="3" height="1" fill="#000"/></svg></span><span class="label">source.exe</span></a>
-  <a class="shortcut" style="left:22%;top:88%" href="#network" data-diz="NETWORK NEIGHBORHOOD&#10;every logo on this desktop,&#10;grouped by how it relates to me"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="2" width="6" height="5" fill="#c0c0c0" stroke="#000"/><rect x="2" y="3" width="4" height="3" fill="#008080"/><rect x="9" y="2" width="6" height="5" fill="#c0c0c0" stroke="#000"/><rect x="10" y="3" width="4" height="3" fill="#008080"/><rect x="4" y="7" width="1" height="4" fill="#000"/><rect x="11" y="7" width="1" height="4" fill="#000"/><rect x="2" y="11" width="12" height="1" fill="#000"/><rect x="5" y="12" width="6" height="3" fill="#c0c0c0" stroke="#000"/></svg></span><span class="label">Network Neighborhood</span></a>
-  <a class="shortcut" style="left:1%;top:87%" href="#defrag" data-diz="DEFRAG.EXE&#10;sorts this mess into&#10;built / founded / won / lived / press"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="2" height="2" fill="#1e5bd8"/><rect x="6" y="4" width="2" height="2" fill="#d42020"/><rect x="9" y="4" width="2" height="2" fill="#f0c800"/><rect x="3" y="7" width="2" height="2" fill="#2a9d3a"/><rect x="6" y="7" width="2" height="2" fill="#fff"/><rect x="9" y="7" width="2" height="2" fill="#1e5bd8"/><rect x="3" y="10" width="8" height="2" fill="#000080"/></svg></span><span class="label">Defrag</span></a>
+  <a class="shortcut" style="left:32%;top:87%" href="#mirror" data-diz="MIRROR.EXE&#10;you, in green ASCII, from your webcam&#10;processed on your computer, never sent"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><path d="M1 8 Q8 1 15 8 Q8 15 1 8 Z" fill="#fff" stroke="#000"/><circle cx="8" cy="8" r="3" fill="#2a9d3a" stroke="#000"/><circle cx="8" cy="8" r="1.2" fill="#000"/></svg></span><span class="label">mirror.exe</span></a>
+  <a class="shortcut" style="left:12%;top:87%" href="#source" data-diz="SOURCE.EXE&#10;this page's real code, in Notepad&#10;hand-written, 0 frameworks"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="2" y="1" width="12" height="2" fill="#000080"/><rect x="4" y="5" width="3" height="1" fill="#000"/><rect x="5" y="7" width="5" height="1" fill="#000"/><rect x="5" y="9" width="4" height="1" fill="#000"/><rect x="4" y="11" width="3" height="1" fill="#000"/></svg></span><span class="label">source.exe</span></a>
+  <a class="shortcut" style="left:22%;top:87%" href="#network" data-diz="NETWORK NEIGHBORHOOD&#10;every logo on this desktop,&#10;grouped by how it relates to me"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="2" width="6" height="5" fill="#c0c0c0" stroke="#000"/><rect x="2" y="3" width="4" height="3" fill="#008080"/><rect x="9" y="2" width="6" height="5" fill="#c0c0c0" stroke="#000"/><rect x="10" y="3" width="4" height="3" fill="#008080"/><rect x="4" y="7" width="1" height="4" fill="#000"/><rect x="11" y="7" width="1" height="4" fill="#000"/><rect x="2" y="11" width="12" height="1" fill="#000"/><rect x="5" y="12" width="6" height="3" fill="#c0c0c0" stroke="#000"/></svg></span><span class="label">Network Neighborhood</span></a>
+  <a class="shortcut" style="left:1%;top:87%" href="#defrag" data-diz="DEFRAG.EXE&#10;makes a mess of this desktop,&#10;then sorts it again"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#c0c0c0" stroke="#000"/><rect x="3" y="4" width="2" height="2" fill="#1e5bd8"/><rect x="6" y="4" width="2" height="2" fill="#d42020"/><rect x="9" y="4" width="2" height="2" fill="#f0c800"/><rect x="3" y="7" width="2" height="2" fill="#2a9d3a"/><rect x="6" y="7" width="2" height="2" fill="#fff"/><rect x="9" y="7" width="2" height="2" fill="#1e5bd8"/><rect x="3" y="10" width="8" height="2" fill="#000080"/></svg></span><span class="label">Defrag</span></a>
   <a class="shortcut" style="left:36%;top:6%" href="https://fixedgap.com" data-net="work" data-diz="FIXEDGAP  (cofounder, team of 5)&#10;stroke rehab from a laptop webcam&#10;runs in the browser, video stays home" data-kind="founded"><span class="tile"><img src="img/logos/fixedgap.jpg" alt=""></span><span class="label">FixedGap</span></a>
   <a class="shortcut" style="left:47%;top:16%" href="https://mito.ai" data-net="work" data-diz="MITO AI  (engineering intern)&#10;building the platform, leading projects&#10;built MITO Inbox, -€4K/mo LLM costs" data-kind="built"><span class="tile"><img src="img/logos/mito.svg" alt=""></span><span class="label">MITO AI</span></a>
   <a class="shortcut" style="left:61%;top:4%" href="https://lsvp.com" data-net="nearby" data-via="mito.ai" data-diz="LIGHTSPEED&#10;backs MITO AI, where I work&#10;(not my investor)" data-kind="nearby"><span class="tile"><img src="img/logos/lightspeed.svg" alt=""></span><span class="label">Lightspeed</span></a>
@@ -307,7 +306,7 @@
   <a class="shortcut" style="left:60%;top:82%" href="img/cursor-team.jpg" data-diz="CURSOR_HACKATHON.JPG&#10;1st place, IE University&#10;March 2026" data-kind="won"><span class="tile photo"><img src="img/cursor-team.jpg" alt=""></span><span class="label">cursor_hackathon.jpg</span></a>
   <a class="shortcut" style="left:21%;top:76%" href="img/prototype.jpg" data-diz="GLOVE_V1.JPG&#10;FixedGap v1: a sensor glove&#10;we replaced it with a webcam" data-kind="founded"><span class="tile photo"><img src="img/prototype.jpg" alt=""></span><span class="label">glove_v1.jpg</span></a>
   <a class="shortcut diz-left" style="left:97%;top:58%" href="img/office.jpg" data-diz="OFFICE.JPG&#10;the FixedGap office, Madrid" data-kind="founded"><span class="tile photo"><img src="img/office.jpg" alt=""></span><span class="label">office.jpg</span></a>
-  <a class="shortcut diz-left" style="left:92%;top:82%" href="#trash" data-diz="RECYCLE BIN&#10;1 item: glove_v1.exe"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="3" y="4" width="10" height="11" fill="#c0c0c0" stroke="#000"/><rect x="2" y="2" width="12" height="2" fill="#808080" stroke="#000"/><rect x="5" y="6" width="1" height="7" fill="#808080"/><rect x="8" y="6" width="1" height="7" fill="#808080"/><rect x="11" y="6" width="1" height="7" fill="#808080"/></svg></span><span class="label">Recycle Bin</span></a>
+  <a class="shortcut diz-left" style="left:92%;top:87%" href="#trash" data-diz="RECYCLE BIN&#10;1 item: glove_v1.exe"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="3" y="4" width="10" height="11" fill="#c0c0c0" stroke="#000"/><rect x="2" y="2" width="12" height="2" fill="#808080" stroke="#000"/><rect x="5" y="6" width="1" height="7" fill="#808080"/><rect x="8" y="6" width="1" height="7" fill="#808080"/><rect x="11" y="6" width="1" height="7" fill="#808080"/></svg></span><span class="label">Recycle Bin</span></a>
 </div>
 
 <div class="taskbar">
@@ -712,12 +711,12 @@ Crash screenshot:</pre>
   <div class="inset">
     <div id="blocks"></div>
     <div class="progress"><div id="defrag-bar"></div></div>
-    <div id="defrag-status">Ready. Mateo (C:) is badly fragmented.</div>
+    <div id="defrag-status">Mateo (C:) is already sorted. Boring.</div>
     <p class="legend"><span class="k-built"></span>built<span class="k-founded"></span>founded<span class="k-won"></span>won<span class="k-lived"></span>studied/lived<span class="k-press"></span>press<span class="k-nearby"></span>nearby, not mine<span class="k-glove"></span>glove v1</p>
   </div>
   <div class="buttons">
-    <button class="btn" id="defrag-start">Start</button>
-    <button class="btn" id="defrag-undo" disabled>Undo</button>
+    <button class="btn" id="defrag-start" disabled>Start</button>
+    <button class="btn" id="defrag-mess">Make a mess</button>
   </div>
 </div>
 

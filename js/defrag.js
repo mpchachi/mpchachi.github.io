@@ -1,4 +1,5 @@
-// DEFRAG.EXE: sorts the desktop icons into columns by what they are.
+// DEFRAG.EXE: sorts the desktop icons into groups by what they are.
+// The desktop starts sorted; "Make a mess" scatters it, and Start sorts it again.
 // The coloured blocks are made from the icons' data-kind, so the data lives in one place.
 (() => {
   const KINDS = ["built", "founded", "won", "lived", "press", "nearby"];
@@ -9,23 +10,29 @@
   const bar = document.getElementById("defrag-bar");
   const status = document.getElementById("defrag-status");
   const startButton = document.getElementById("defrag-start");
-  const undoButton = document.getElementById("defrag-undo");
+  const messButton = document.getElementById("defrag-mess");
 
   let blocks = [];
   let next = 0;
   let timer = null;
-  let savedStyles = [];
-  let savedSpots = [];
+  const messyStyles = icons.map(icon => icon.style.cssText);
 
   const rank = block => block.kind === "empty" ? KINDS.length : KINDS.indexOf(block.kind);
 
-  function fragment() {
+  function fillBlocks() {
     blocks = icons.map(icon => ({ kind: icon.dataset.kind, label: icon.querySelector(".label").textContent }));
     while (blocks.length < 47) blocks.push({ kind: "empty" });
+    blocks.sort((a, b) => rank(a) - rank(b));
+  }
+
+  function shuffleBlocks() {
     for (let i = blocks.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
     }
+  }
+
+  function addGlove() {
     blocks.splice(Math.floor(Math.random() * blocks.length), 0, { kind: "glove" });
     next = 0;
     draw();
@@ -58,8 +65,8 @@
     clearInterval(timer);
     bar.style.width = "100%";
     status.textContent = "Done. Defrag skipped 1 file: glove_v1.exe";
-    arrangeIcons();
-    undoButton.disabled = false;
+    fly(sortedSpots());
+    messButton.disabled = false;
   }
 
   // move icons to their targets in 10 choppy steps, like a 1998 PC would
@@ -79,50 +86,82 @@
     }, 60);
   }
 
-  function arrangeIcons() {
-    savedStyles = icons.map(icon => icon.style.cssText);
-    savedSpots = icons.map(icon => icon.getBoundingClientRect());
+  // groups go left to right, next to the note, and wrap when they don't fit
+  function sortedSpots() {
+    const left = desk.clientWidth * 0.12 + 290;
+    const perRow = Math.max(1, Math.floor((desk.clientWidth - left) / 92));
     const targets = [];
-    desk.classList.add("defragged");
-    // columns of 80px rows; a group that doesn't fit wraps into a second column
-    const rowsThatFit = Math.max(1, Math.floor((desk.clientHeight - 30) / 80));
-    let x = 150;
+    let x = left, y = 14, rowHeight = 0;
+    removeHeads();
 
-    KINDS.forEach((kind, column) => {
-      const head = document.createElement("div");
-      head.className = "defrag-head";
-      head.textContent = TITLES[column];
-      head.style.left = x + "px";
-      desk.append(head);
-
+    KINDS.forEach((kind, i) => {
       const group = icons.filter(icon => icon.dataset.kind === kind);
-      group.forEach((icon, i) => {
-        const subColumn = Math.floor(i / rowsThatFit);
-        const row = i % rowsThatFit;
-        targets.push({ icon, x: x + subColumn * 92, y: 26 + row * 80 });
-        icon.style.order = column + 1;
+      const width = Math.min(group.length, perRow) * 92;
+      if (x > left && x + width > desk.clientWidth) {
+        x = left;
+        y += rowHeight;
+        rowHeight = 0;
+      }
+      addHead(TITLES[i], x, y, i * 2 + 1);
+      group.forEach((icon, n) => {
+        targets.push({ icon, x: x + (n % perRow) * 92, y: y + 24 + Math.floor(n / perRow) * 84 });
+        icon.style.order = i * 2 + 2;
       });
-      x += Math.max(Math.ceil(group.length / rowsThatFit) * 92, 120) + 24;
+      x += width + 24;
+      rowHeight = Math.max(rowHeight, 40 + Math.ceil(group.length / perRow) * 84);
     });
-    fly(targets);
+    return targets;
   }
 
-  function undo() {
-    const targets = icons.map((icon, i) => ({ icon, x: savedSpots[i].left, y: savedSpots[i].top }));
-    fly(targets, () => icons.forEach((icon, i) => { icon.style.cssText = savedStyles[i]; }));
+  function addHead(title, x, y, order) {
+    const head = document.createElement("div");
+    head.className = "defrag-head";
+    head.textContent = title;
+    Object.assign(head.style, { left: x + "px", top: y + "px", order });
+    desk.append(head);
+  }
+
+  function removeHeads() {
     desk.querySelectorAll(".defrag-head").forEach(head => head.remove());
-    desk.classList.remove("defragged");
+  }
+
+  function placeSorted() {
+    sortedSpots().forEach(({ icon, x, y }) => {
+      icon.style.left = x + "px";
+      icon.style.top = y + "px";
+    });
+  }
+
+  function messySpots() {
+    return icons.map((icon, i) => {
+      const current = icon.style.cssText;
+      icon.style.cssText = messyStyles[i];
+      const { left, top } = icon.getBoundingClientRect();
+      icon.style.cssText = current;
+      return { icon, x: left, y: top };
+    });
+  }
+
+  function makeMess() {
+    fly(messySpots(), () => icons.forEach((icon, i) => { icon.style.cssText = messyStyles[i]; }));
+    removeHeads();
     bar.style.width = "0";
-    status.textContent = "Ready. Mateo (C:) is badly fragmented again.";
-    undoButton.disabled = true;
+    status.textContent = "Mateo (C:) is badly fragmented.";
+    messButton.disabled = true;
     startButton.disabled = false;
-    fragment();
+    shuffleBlocks();
+    draw();
   }
 
   startButton.addEventListener("click", () => {
     startButton.disabled = true;
+    next = 0;
     timer = setInterval(step, 120);
   });
-  undoButton.addEventListener("click", undo);
-  fragment();
+  messButton.addEventListener("click", makeMess);
+  window.addEventListener("resize", () => { if (!messButton.disabled) placeSorted(); });
+
+  fillBlocks();
+  addGlove();
+  placeSorted();
 })();
