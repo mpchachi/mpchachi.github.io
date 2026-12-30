@@ -106,6 +106,8 @@ bootIfRestarting();
 const TAB_TITLES = {
   about: "C:\\MATEO\\ABOUT.HTM",
   projects: "TASKMGR.EXE",
+  gesto: "GESTO.EXE",
+  "ucm-mcp": "UCM_MCP.EXE",
   photos: "C:\\MATEO\\PHOTOS",
   press: "C:\\MATEO\\PRESS.TXT",
   contact: "C:\\MATEO\\CONTACT",

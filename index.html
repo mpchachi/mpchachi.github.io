@@ -94,6 +94,7 @@
   .facts td { padding: 1px 8px 1px 0; vertical-align: top; font-size: 12px; }
   .facts td:first-child { white-space: nowrap; }
   .pic { border: 1px solid #000; display: block; }
+  .demo { width: 100%; height: auto; box-sizing: border-box; }
   .taskbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; align-items: center; padding: 3px 4px; background: #c0c0c0; border-top: 2px solid #fff; }
   .start { padding: 2px 8px; font-weight: bold; color: #000; text-decoration: none; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
   .start:visited { color: #000; }
@@ -143,7 +144,7 @@
   #source-text { margin: 0; padding: 4px 0; font: 12px/1.4 "Lucida Console", "Courier New", monospace; white-space: pre; }
   #source-text .ln { color: #808080; user-select: none; }
   #source-text .hl { background: #ffff80; }
-  #facts { margin: 0; padding: 6px 8px; background: #000; color: #c0c0c0; font: 12px/1.4 "Lucida Console", "Courier New", monospace; white-space: pre-wrap; }
+  #facts, .dos-box { margin: 0; padding: 6px 8px; background: #000; color: #c0c0c0; font: 12px/1.4 "Lucida Console", "Courier New", monospace; white-space: pre-wrap; }
   .facts-label { margin-bottom: 2px; }
   #source .hex-box { display: none; padding: 6px; margin: 0 6px; }
   #source.hex-mode .hex-box { display: block; }
@@ -268,12 +269,15 @@
   <div class="note" style="left:12%;top:4%">
     <b>Hi! I'm Mateo Pérez Guzmán.</b><br>
     Cofounder of FixedGap, engineering intern at MITO AI, student in Madrid.<br><br>
-    &rarr; Start with <a href="#about"><b>About me</b></a>.<br><br>
+    &rarr; Start with <a href="#about"><b>About me</b></a>.<br>
+    &rarr; Or go straight to <a href="#projects"><b>my projects</b></a>.<br><br>
     Everything else on this desktop is stuff I've built, places I've been and photos. Click anything. Drag things around.<br><br>
     <i>Lost? Run <a href="#defrag">defrag</a>.</i>
   </div>
   <a class="shortcut starthere" style="left:1%;top:2%" href="#about" data-diz="ABOUT_ME.HTM  <- START HERE&#10;who I am, in 10 seconds"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="10" fill="#c0c0c0" stroke="#000" stroke-width="1"/><rect x="3" y="3" width="10" height="6" fill="#008080"/><rect x="5" y="12" width="6" height="1" fill="#000"/><rect x="3" y="13" width="10" height="2" fill="#c0c0c0" stroke="#000" stroke-width="1"/></svg></span><span class="badge">START HERE</span><span class="label">About me</span></a>
   <a class="shortcut" style="left:1%;top:17%" href="#projects" data-diz="PROJECTS&#10;everything I've built&#10;and everything I've won"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#ffd700" stroke="#000"/><rect x="1" y="2" width="6" height="2" fill="#ffd700" stroke="#000"/><rect x="2" y="6" width="12" height="1" fill="#fff6a0"/></svg></span><span class="label">Projects</span></a>
+  <a class="shortcut starthere" style="left:33%;top:21%" href="#gesto" data-diz="GESTO.EXE&#10;control your Mac by moving your hand&#10;computer vision, video stays home" data-kind="built"><span class="tile"><img src="img/logos/gesto.png" alt=""></span><span class="badge">NEW</span><span class="label">Gesto</span></a>
+  <a class="shortcut starthere" style="left:33%;top:35%" href="#ucm-mcp" data-diz="UCM_MCP.EXE&#10;plugs Claude into my university:&#10;courses, deadlines, grades, notes" data-kind="built"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><path d="M4 8 V12 H12 V8" fill="#800000" stroke="#000"/><path d="M8 3 L15 7 L8 11 L1 7 Z" fill="#c00000" stroke="#000"/><rect x="13" y="7" width="1" height="5" fill="#ffd700"/><rect x="12" y="12" width="3" height="2" fill="#ffd700"/></svg></span><span class="badge">NEW</span><span class="label">UCM-MCP</span></a>
   <a class="shortcut" style="left:1%;top:31%" href="#photos" data-diz="PHOTOS&#10;Boston, Harvard, hackathons,&#10;the office and the glove"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#808080" stroke="#000"/><rect x="5" y="2" width="5" height="2" fill="#808080" stroke="#000"/><circle cx="8" cy="9" r="3" fill="#000080" stroke="#000"/><rect x="11" y="5" width="2" height="1" fill="#ff0"/></svg></span><span class="label">Photos</span></a>
   <a class="shortcut" style="left:1%;top:45%" href="#press" data-diz="PRESS.TXT&#10;The Objective&#10;Tribuna Complutense (x2)"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="4" y="3" width="8" height="2" fill="#000"/><rect x="4" y="7" width="8" height="1" fill="#808080"/><rect x="4" y="9" width="8" height="1" fill="#808080"/><rect x="4" y="11" width="5" height="1" fill="#808080"/></svg></span><span class="label">Press</span></a>
   <a class="shortcut" style="left:1%;top:59%" href="#contact" data-diz="CONTACT&#10;email, GitHub, LinkedIn"><span class="appicon"><svg width="40" height="40" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#fff" stroke="#000"/><path d="M1 3 L8 9 L15 3" fill="none" stroke="#000"/></svg></span><span class="label">Contact</span></a>
@@ -308,6 +312,7 @@
 
 <div class="taskbar">
   <a class="start" href="#about">&#9632; Start (about me)</a>
+  <a class="start" href="#projects">Projects</a>
   <a class="start" href="#shutdown">Shut Down...</a>
   <a class="clock" href="#projects" title="Task Manager">Madrid, 2026</a>
 </div>
@@ -405,6 +410,7 @@ C:\&gt; <a href="#" class="dos-exit">exit</a><span class="blink">_</span>   <sma
         <table class="facts" cellpadding="0" cellspacing="0">
           <tr><td><b>Building:</b></td><td><img src="img/logos/fixedgap.jpg" height="14" style="vertical-align:-2px" alt=""> <a href="https://fixedgap.com">FixedGap</a> (cofounder)</td></tr>
           <tr><td><b>Working:</b></td><td><img src="img/logos/mito.svg" height="14" style="vertical-align:-2px" alt=""> <a href="https://mito.ai">MITO AI</a> (engineering intern, leading projects), backed by <img src="img/logos/lightspeed.svg" height="14" style="vertical-align:-2px" alt="Lightspeed"> and <img src="img/logos/kfund.svg" height="14" style="vertical-align:-2px" alt=""> Kfund</td></tr>
+          <tr><td><b>Also made:</b></td><td><img src="img/logos/gesto.png" height="14" style="vertical-align:-2px" alt=""> <a href="#gesto">Gesto</a> (control your Mac with your hand) and <a href="#ucm-mcp">UCM-MCP</a> (Claude, plugged into my university)</td></tr>
           <tr><td><b>Studying:</b></td><td><img src="img/logos/ucm.png" height="14" style="vertical-align:-2px" alt=""> CS + Business, Complutense. Expecting to graduate in 2028.</td></tr>
           <tr><td><b>Lived in:</b></td><td>Madrid, Ireland (3 years), Boston (one very good week, <img src="img/logos/harvard.svg" height="14" style="vertical-align:-2px" alt="Harvard"> <img src="img/logos/harvard-chan.png" height="14" style="vertical-align:-2px" alt="Harvard Chan"> <img src="img/logos/rcc.png" height="14" style="vertical-align:-2px" alt="Real Colegio Complutense">)</td></tr>
           <tr><td><b>Favorite failure:</b></td><td><span data-fact="Favorite failure">a glove</span> (see <a href="#trash">Recycle Bin</a>)</td></tr>
@@ -429,11 +435,11 @@ Prompt caching at MITO: about €4,000/month saved</pre>
 
 <!-- @taskmgr -->
 <div class="window app" id="projects">
-  <div class="title">Windows Task Manager: Mateo's projects <span><a class="x src-btn" href="#source" data-jump="taskmgr" title="View the code that draws this window">&lt;/&gt;</a> <a class="x" href="#">x</a></span></div>
+  <div class="title">Mateo's projects - Task Manager <span><a class="x src-btn" href="#source" data-jump="taskmgr" title="View the code that draws this window">&lt;/&gt;</a> <a class="x" href="#">x</a></span></div>
   <div class="tabs">
+    <input type="radio" name="tm-tab" id="tm-list" checked><label for="tm-list">Projects</label>
     <input type="radio" name="tm-tab" id="tm-apps"><label for="tm-apps">Applications</label>
-    <input type="radio" name="tm-tab" id="tm-proc" checked><label for="tm-proc">Processes</label>
-    <input type="radio" name="tm-tab" id="tm-list"><label for="tm-list">Plain list</label>
+    <input type="radio" name="tm-tab" id="tm-proc"><label for="tm-proc">Processes</label>
 
     <div class="tab-page tab-apps">
       <div class="inset table-box">
@@ -451,6 +457,8 @@ Prompt caching at MITO: about €4,000/month saved</pre>
         <table id="processes" cellspacing="0">
           <tr><th>Image name</th><th>Status</th></tr>
           <tr data-name="fixedgap.exe" data-site="https://fixedgap.com" data-general="Cofounder. Hand tracking for stroke rehab, in the browser, with a normal laptop webcam. The video never leaves the laptop." data-deps="webcam.sys, browser.dll, gregorio_maranon_stroke_team.dll, team(5).dll"><td>fixedgap.exe</td><td>Running</td></tr>
+          <tr data-name="gesto.exe" data-site="https://mpchachi.github.io/gesto/" data-general="Control your Mac by moving your hand in front of the webcam. The video never leaves the Mac." data-deps="webcam.sys, mediapipe_hands.dll, your_hand.dll"><td>gesto.exe</td><td>Running</td></tr>
+          <tr data-name="ucm_mcp.exe" data-site="https://github.com/mpchachi/UCM-MCP" data-general="Connects Claude to every course on the Complutense online campus." data-deps="claude.dll, moodle.dll"><td>ucm_mcp.exe</td><td>Spreading</td></tr>
           <tr data-name="mito_inbox.exe" data-site="https://mito.ai" data-general="Every MITO AI customer's messages, errors and usage in one place. Built in two weeks. The whole company uses it." data-deps=""><td>mito_inbox.exe</td><td>Running</td></tr>
           <tr data-name="prompt_cache.dll" data-site="https://mito.ai" data-general="Prompt caching at MITO AI. Cut LLM costs by about &euro;4,000 a month." data-deps=""><td>prompt_cache.dll</td><td>-&euro;4,000/mo</td></tr>
           <tr data-name="bad_session_agent.exe" data-site="https://mito.ai" data-general="An agent at MITO AI that spots customers who had a bad session." data-deps=""><td>bad_session_agent.exe</td><td>Running</td></tr>
@@ -473,6 +481,8 @@ Prompt caching at MITO: about €4,000/month saved</pre>
     <p><b>Things I've built</b></p>
     <ul>
       <li><img src="img/logos/fixedgap.jpg" height="14" style="vertical-align:-2px" alt=""> <b><a href="https://fixedgap.com">FixedGap</a></b> (2026&ndash;now). Hand tracking for stroke rehab, in the browser. Built with the stroke team at <img src="img/logos/gregorio-maranon.png" height="14" style="vertical-align:-2px" alt=""> Hospital Gregorio Mara&ntilde;&oacute;n; preparing a clinical pilot.</li>
+      <li><img src="img/logos/gesto.png" height="14" style="vertical-align:-2px" alt=""> <b><a href="#gesto">Gesto</a></b> (2026). Control your Mac by moving your hand in front of the webcam. Computer vision, all on your computer.</li>
+      <li><img src="img/logos/ucm.png" height="14" style="vertical-align:-2px" alt=""> <b><a href="#ucm-mcp">UCM-MCP</a></b> (2026). Connects Claude to every course on my university's online campus. Now spreading around the university.</li>
       <li><img src="img/logos/mito.svg" height="14" style="vertical-align:-2px" alt=""> <b>MITO Inbox</b> (2026). Every customer's messages, errors and usage in one place. Built in two weeks.</li>
       <li><img src="img/logos/mito.svg" height="14" style="vertical-align:-2px" alt=""> <b>Prompt caching at MITO</b> (2026). Cut LLM costs by about &euro;4,000 a month.</li>
       <li><img src="img/logos/cursor.png" height="14" style="vertical-align:-2px" alt=""> <b>NeuroTrace</b> (2026). Neuromotor markers from 60 seconds of webcam eye tracking.</li>
@@ -491,6 +501,39 @@ Prompt caching at MITO: about €4,000/month saved</pre>
       <li><img src="img/logos/preply.png" height="14" style="vertical-align:-2px" alt=""> 2nd, Project Europe, Preply track (2026)</li>
     </ul>
     </div>
+  </div>
+</div>
+
+<div class="window app" id="gesto">
+  <div class="title">gesto.exe <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <p class="hello">Gesto</p>
+    <p><b>Control your Mac by moving your hand.</b> No mouse, no glove. Just the webcam.</p>
+    <img class="pic demo" src="img/gesto-demo.gif" loading="lazy" width="720" height="405" alt="Gesto demo: pinch to dictate, thumbs up to send, swipe to switch">
+    <ul>
+      <li><b>Pinch</b> and hold: dictate</li>
+      <li><b>Thumbs up</b>: send</li>
+      <li><b>Open hand</b>, swipe: change desktop</li>
+      <li><b>Point</b>: move the cursor. <b>OK sign</b>: click</li>
+    </ul>
+    <p>Computer vision finds 21 points on your hand in every frame, and Gesto turns their movement into shortcuts. Same principle as <a href="https://fixedgap.com">FixedGap</a>: the video never leaves the computer.</p>
+    <p><a href="https://mpchachi.github.io/gesto/">Gesto's website</a> (in Spanish) | <a href="#projects">All my projects</a></p>
+  </div>
+</div>
+
+<div class="window app" id="ucm-mcp">
+  <div class="title">ucm_mcp.exe <a class="x" href="#">x</a></div>
+  <div class="inset">
+    <p class="hello">UCM-MCP</p>
+    <p><b>Claude, plugged into my university.</b></p>
+    <p>Everything at Complutense lives in the online campus: notes, deadlines, grades, forums. I built an MCP server that connects Claude to all of it, so you can just ask:</p>
+<pre class="dos-box">C:\&gt; What do I have to hand in this week?
+C:\&gt; Summarise the notes for unit 3 of Networks
+C:\&gt; What did I get in the second assignment?
+C:\&gt; Anything new in the Operating Systems forum?</pre>
+    <p>I made it for my own courses. Now it's spreading around the university.</p>
+    <p>It runs on your computer with your own campus login, so you only see your own courses.</p>
+    <p><a href="https://github.com/mpchachi/UCM-MCP">Install it from GitHub</a> (guide in Spanish) | <a href="#projects">All my projects</a></p>
   </div>
 </div>
 
